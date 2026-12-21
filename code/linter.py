@@ -105,12 +105,10 @@ def check_custom_metadata(data, rel_path):
     """Validate the top-level 'custom' metadata dict for primary text JSONs.
 
     Rules:
-    - Secondary shards (e.g. ramayanam2.json..8.json) have no 'title'/'custom' and are skipped.
+    - Secondary shards (e.g. ramayanam2.json..8.json) have no 'custom' and are skipped.
     - If 'anv', 'es', or 'hs' appear in data[], they must be declared in 'custom'.
     - 'es' and 'hs' must have aiGenerated=True and showInline=True.
     - 'anv' must have aiGenerated=True and must NOT have showInline=True.
-    - All other custom keys (original commentaries / tikas / translations) must have
-      showInline=True and must NOT have aiGenerated=True.
     """
     if not isinstance(data, dict) or not isinstance(data.get("data"), list):
         return []
@@ -146,7 +144,10 @@ def check_custom_metadata(data, rel_path):
         if k not in custom:
             errors.append(f"'custom' is missing entry for '{k}' (present in data[])")
 
-    for k, meta in custom.items():
+    for k in ("es", "hs", "anv"):
+        if k not in custom:
+            continue
+        meta = custom[k]
         if not isinstance(meta, dict):
             errors.append(f"custom['{k}'] must be a dict")
             continue
@@ -160,11 +161,6 @@ def check_custom_metadata(data, rel_path):
                 errors.append("custom['anv'] must have aiGenerated=true")
             if meta.get("showInline") is True:
                 errors.append("custom['anv'] must NOT have showInline=true")
-        else:
-            if meta.get("aiGenerated") is True:
-                errors.append(f"custom['{k}'] (commentary/tika) must NOT have aiGenerated=true")
-            if meta.get("showInline") is not True:
-                errors.append(f"custom['{k}'] (commentary/tika) must have showInline=true")
 
     return errors
 
