@@ -101,6 +101,74 @@ def check_text_entries(data):
     return errors
 
 
+def check_custom_metadata(data, rel_path):
+    """Validate the top-level 'custom' metadata dict for primary text JSONs.
+
+    Rules:
+    - Secondary shards (e.g. ramayanam2.json..8.json) have no 'title'/'custom' and are skipped.
+    - If 'anv', 'es', or 'hs' appear in data[], they must be declared in 'custom'.
+    - 'es' and 'hs' must have aiGenerated=True and showInline=True.
+    - 'anv' must have aiGenerated=True and must NOT have showInline=True.
+    - All other custom keys (original commentaries / tikas / translations) must have
+      showInline=True and must NOT have aiGenerated=True.
+    """
+    if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+        return []
+    if not data.get("title") or re.search(r"[2-9]\.json$", rel_path):
+        return []
+    # Skip non-text tables (kosha, dhatu, chhanda, etc.)
+    if not any(isinstance(item, dict) and ("v" in item or "t" in item) for item in data["data"]):
+        return []
+
+    present_ai_keys = set()
+    for item in data["data"]:
+        if not isinstance(item, dict):
+            continue
+        for k in ("anv", "es", "hs"):
+            if k in item:
+                present_ai_keys.add(k)
+        if len(present_ai_keys) == 3:
+            break
+
+    custom = data.get("custom")
+    errors = []
+
+    if present_ai_keys and not isinstance(custom, dict):
+        errors.append(
+            f"missing 'custom' dict for fields present in data[]: {sorted(present_ai_keys)}"
+        )
+        return errors
+
+    if not isinstance(custom, dict):
+        return []
+
+    for k in sorted(present_ai_keys):
+        if k not in custom:
+            errors.append(f"'custom' is missing entry for '{k}' (present in data[])")
+
+    for k, meta in custom.items():
+        if not isinstance(meta, dict):
+            errors.append(f"custom['{k}'] must be a dict")
+            continue
+        if k in ("es", "hs"):
+            if meta.get("aiGenerated") is not True:
+                errors.append(f"custom['{k}'] must have aiGenerated=true")
+            if meta.get("showInline") is not True:
+                errors.append(f"custom['{k}'] must have showInline=true")
+        elif k == "anv":
+            if meta.get("aiGenerated") is not True:
+                errors.append("custom['anv'] must have aiGenerated=true")
+            if meta.get("showInline") is True:
+                errors.append("custom['anv'] must NOT have showInline=true")
+        else:
+            if meta.get("aiGenerated") is True:
+                errors.append(f"custom['{k}'] (commentary/tika) must NOT have aiGenerated=true")
+            if meta.get("showInline") is not True:
+                errors.append(f"custom['{k}'] (commentary/tika) must have showInline=true")
+
+    return errors
+
+
 def check_and_fix_file(file_path, base_dir, ignore_duplicate_verses=False):
     rel_path = os.path.relpath(file_path, base_dir)
     if rel_path.split(os.sep)[0] in SKIPPED_TEXTS:
@@ -141,7 +209,7 @@ def check_and_fix_file(file_path, base_dir, ignore_duplicate_verses=False):
                     msg += f" ... and {len(duplicates) - 10} more"
                 raise ValueError(msg)
 
-            errors = check_text_entries(data)
+            errors = check_text_entries(data) + check_custom_metadata(data, rel_path)
             if errors:
                 raise ValueError("; ".join(errors))
 
