@@ -1,6 +1,6 @@
 {
 "title": "साहित्यदर्पणम्",
-"custom": {"vp": {"name": "विज्ञप्रिया (महेश्वरभट्टः)", "lang": "sa", "markdown": true, "order": 4}, "lo": {"name": "लोचना (अनन्तदासः)", "lang": "sa", "markdown": true, "order": 5}, "anv": {"name": "अन्वयः", "lang": "sa", "order": 1}, "es": {"name": "English Summary", "lang": "en", "order": 2}, "hs": {"name": "हिन्दी भावार्थः", "lang": "hi", "order": 3}},
+"custom": {"vp": {"name": "विज्ञप्रिया (महेश्वरभट्टः)", "lang": "sa", "markdown": true, "order": 4}, "lo": {"name": "लोचना (अनन्तदासः)", "lang": "sa", "markdown": true, "order": 5}, "anv": {"name": "अन्वयः", "lang": "sa", "markdown": true, "order": 1, "aiGenerated": true}, "es": {"name": "Summary", "lang": "en", "order": 2, "aiGenerated": true, "showInline": true}, "hs": {"name": "सारांश", "lang": "hi", "order": 3, "aiGenerated": true, "showInline": true}},
 "terms": {"chapterSg": "परिच्छेदः", "chapterPl": "परिच्छेदाः"},
 "chapters": [
 {"number": "1", "name": "प्रथमः परिच्छेदः", "subtitle": "Defining poetry and its purpose.", "es": "The goddess of speech, shining like the autumnal moon, removes the darkness of ignorance to illuminate knowledge. Poetry provides a direct route to the four goals of human life, making these aims accessible even to the simple-minded. It is defined fundamentally as a sentence with rasa as its soul. Within this structure, flaws detract from the composition, while elements such as guṇa, alaṃkāra, and rīti serve to heighten its excellence."},
