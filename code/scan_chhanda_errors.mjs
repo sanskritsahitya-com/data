@@ -38,7 +38,7 @@ const SAMAVRTTAS = new Set([
   'bhujaṅgavijṛmbhitam', 'śivatāṇḍavam',
 ]);
 
-const SKIP = new Set(['code', 'dhatu', 'kosha', 'chhanda', 'ashtadhyayi', 'sahityadarpanam']);
+const SKIP = new Set(['code', 'dhatu', 'kosha', 'chhanda', 'ashtadhyayi']);
 
 function extractMeterName(label) {
   if (!label) return null;
