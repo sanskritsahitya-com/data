@@ -1,6 +1,6 @@
 {
 "title": "दशरूपकम्",
-"custom": {"anv": {"name": "अन्वयः", "lang": "sa", "markdown": true, "order": 1, "aiGenerated": true}, "es": {"name": "Summary", "lang": "en", "order": 2, "aiGenerated": true, "showInline": true}, "hs": {"name": "सारांश", "lang": "hi", "order": 3, "aiGenerated": true, "showInline": true}, "av": {"name": "दशरूपावलोकः (धनिकः)", "lang": "sa", "markdown": true, "order": 4, "showInline": true}},
+"custom": {"anv": {"name": "अन्वयः", "lang": "sa", "markdown": true, "order": 1, "aiGenerated": true}, "av": {"name": "दशरूपावलोकः (धनिकः)", "lang": "sa", "markdown": true, "order": 2, "showInline": true}, "es": {"name": "Summary", "lang": "en", "order": 3, "aiGenerated": true, "showInline": true}, "hs": {"name": "सारांश", "lang": "hi", "order": 4, "aiGenerated": true, "showInline": true}},
 "terms": {"chapterSg": "प्रकाशः", "chapterPl": "प्रकाशाः"},
 "chapters": [
 {"number": "1", "name": "प्रथमः प्रकाशः"},
