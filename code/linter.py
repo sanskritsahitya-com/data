@@ -27,15 +27,29 @@ VERSE_N_RE = re.compile(r"^\d+[A-Za-z]*$")
 # e.g. "12p3" = 3rd prose entry after verse 12; "12p3a" = inserted after 12p3.
 PROSE_N_RE = re.compile(r"^(?P<anchor>\d+[A-Za-z]*?)p\d+[a-z]*$")
 
-# Recognized Paninian sutra & Amarakosha tags vs their canonical dot format.
+# Recognized/malformed Paninian sutra & Amarakosha tags vs canonical dot format.
 PA_TAG_ANY_RE = re.compile(
-    r"\(\s*(?:पा|अष्टा)[\.०]?\s*[०-९0-9]\s*[-_.|॥।/]\s*[०-९0-9]\s*[-_.|॥।/]\s*[०-९0-9]{1,3}\s*\)"
+    r"\(\s*(?:पा|अष्टा)[\.०]?\s*[०-९0-9][-_.|॥।/\s०-९0-9\}\]]*\)"
 )
-PA_TAG_CANONICAL_RE = re.compile(r"^\(पा\.[०-९]\.[०-९]\.[०-९]{1,3}\)$")
+PA_TAG_CANONICAL_RE = re.compile(r"^\(पा\.([०-९])\.([०-९])\.([०-९]{1,3})\)$")
 AK_TAG_ANY_RE = re.compile(
-    r"\(\s*अ[\.०]?\s*को[\.०]?\s*[०-९0-9]\s*[-_.|॥।/]\s*[०-९0-9]{1,2}\s*[-_.|॥।/]\s*[०-९0-9]{1,3}\s*\)"
+    r"\(\s*अ[\.०]?\s*को[\.०]?\s*[०-९0-9][-_.|॥।/\s०-९0-9\}\]]*\)"
 )
-AK_TAG_CANONICAL_RE = re.compile(r"^\(अ\.को\.[०-९]\.[०-९]{1,2}\.[०-९]{1,3}\)$")
+AK_TAG_CANONICAL_RE = re.compile(r"^\(अ\.को\.([०-९])\.([०-९]{1,2})\.([०-९]{1,3})\)$")
+_DEV_TO_ENG = str.maketrans("०१२३४५६७८९", "0123456789")
+_ASHTADHYAYI_KEYS = None
+
+
+def _get_ashtadhyayi_keys(base_dir):
+    global _ASHTADHYAYI_KEYS
+    if _ASHTADHYAYI_KEYS is None:
+        ashta_path = os.path.join(base_dir, "ashtadhyayi", "ashtadhyayi.json")
+        if os.path.isfile(ashta_path):
+            with open(ashta_path, "r", encoding="utf-8") as f:
+                _ASHTADHYAYI_KEYS = set(json.load(f).get("data", {}).keys())
+        else:
+            _ASHTADHYAYI_KEYS = set()
+    return _ASHTADHYAYI_KEYS
 
 
 def _summarise(label, items, limit=10):
@@ -175,17 +189,18 @@ def check_custom_metadata(data, rel_path):
     return errors
 
 
-def check_sutra_tags(data):
-    """Ensure Paninian sutra and Amarakosha tags use canonical dot format.
+def check_sutra_tags(data, base_dir=None):
+    """Ensure Paninian sutra and Amarakosha tags use canonical dot format and valid IDs.
 
     Canonical forms:
-    - Ashtadhyayi: (पा.२.१.५५)
+    - Ashtadhyayi: (पा.२.१.५५) — and 2.1.55 must exist in ashtadhyayi/ashtadhyayi.json
     - Amarakosha:  (अ.को.१.२.३)
     """
     if not isinstance(data, dict) or not isinstance(data.get("data"), list):
         return []
 
-    non_canonical_pa, non_canonical_ak = [], []
+    ashta_keys = _get_ashtadhyayi_keys(base_dir) if base_dir else set()
+    non_canonical_pa, invalid_pa, non_canonical_ak = [], [], []
     skip_keys = {"n", "c", "id", "sp"}
 
     for item in data["data"]:
@@ -196,8 +211,13 @@ def check_sutra_tags(data):
                 continue
             for m in PA_TAG_ANY_RE.finditer(val):
                 tag = m.group(0)
-                if not PA_TAG_CANONICAL_RE.match(tag):
+                cm = PA_TAG_CANONICAL_RE.match(tag)
+                if not cm:
                     non_canonical_pa.append(tag)
+                elif ashta_keys:
+                    key = f"{cm.group(1)}.{cm.group(2)}.{cm.group(3)}".translate(_DEV_TO_ENG)
+                    if key not in ashta_keys:
+                        invalid_pa.append(f"{tag} ({key})")
             for m in AK_TAG_ANY_RE.finditer(val):
                 tag = m.group(0)
                 if not AK_TAG_CANONICAL_RE.match(tag):
@@ -209,6 +229,13 @@ def check_sutra_tags(data):
             _summarise(
                 "non-canonical Paninian sutra tags (expect '(पा.२.१.५५)')",
                 non_canonical_pa,
+            )
+        )
+    if invalid_pa:
+        errors.append(
+            _summarise(
+                "invalid Ashtadhyayi sutra numbers not found in ashtadhyayi.json",
+                invalid_pa,
             )
         )
     if non_canonical_ak:
@@ -264,7 +291,7 @@ def check_and_fix_file(file_path, base_dir, ignore_duplicate_verses=False):
             errors = (
                 check_text_entries(data)
                 + check_custom_metadata(data, rel_path)
-                + check_sutra_tags(data)
+                + check_sutra_tags(data, base_dir=base_dir)
             )
             if errors:
                 raise ValueError("; ".join(errors))
