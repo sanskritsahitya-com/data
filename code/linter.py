@@ -27,6 +27,16 @@ VERSE_N_RE = re.compile(r"^\d+[A-Za-z]*$")
 # e.g. "12p3" = 3rd prose entry after verse 12; "12p3a" = inserted after 12p3.
 PROSE_N_RE = re.compile(r"^(?P<anchor>\d+[A-Za-z]*?)p\d+[a-z]*$")
 
+# Recognized Paninian sutra & Amarakosha tags vs their canonical dot format.
+PA_TAG_ANY_RE = re.compile(
+    r"\(\s*(?:पा|अष्टा)[\.०]?\s*[०-९0-9]\s*[-_.|॥।/]\s*[०-९0-9]\s*[-_.|॥।/]\s*[०-९0-9]{1,3}\s*\)"
+)
+PA_TAG_CANONICAL_RE = re.compile(r"^\(पा\.[०-९]\.[०-९]\.[०-९]{1,3}\)$")
+AK_TAG_ANY_RE = re.compile(
+    r"\(\s*अ[\.०]?\s*को[\.०]?\s*[०-९0-9]\s*[-_.|॥।/]\s*[०-९0-9]{1,2}\s*[-_.|॥।/]\s*[०-९0-9]{1,3}\s*\)"
+)
+AK_TAG_CANONICAL_RE = re.compile(r"^\(अ\.को\.[०-९]\.[०-९]{1,2}\.[०-९]{1,3}\)$")
+
 
 def _summarise(label, items, limit=10):
     shown = ", ".join(str(x) for x in items[:limit])
@@ -165,6 +175,52 @@ def check_custom_metadata(data, rel_path):
     return errors
 
 
+def check_sutra_tags(data):
+    """Ensure Paninian sutra and Amarakosha tags use canonical dot format.
+
+    Canonical forms:
+    - Ashtadhyayi: (पा.२.१.५५)
+    - Amarakosha:  (अ.को.१.२.३)
+    """
+    if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+        return []
+
+    non_canonical_pa, non_canonical_ak = [], []
+    skip_keys = {"n", "c", "id", "sp"}
+
+    for item in data["data"]:
+        if not isinstance(item, dict):
+            continue
+        for k, val in item.items():
+            if k in skip_keys or not isinstance(val, str):
+                continue
+            for m in PA_TAG_ANY_RE.finditer(val):
+                tag = m.group(0)
+                if not PA_TAG_CANONICAL_RE.match(tag):
+                    non_canonical_pa.append(tag)
+            for m in AK_TAG_ANY_RE.finditer(val):
+                tag = m.group(0)
+                if not AK_TAG_CANONICAL_RE.match(tag):
+                    non_canonical_ak.append(tag)
+
+    errors = []
+    if non_canonical_pa:
+        errors.append(
+            _summarise(
+                "non-canonical Paninian sutra tags (expect '(पा.२.१.५५)')",
+                non_canonical_pa,
+            )
+        )
+    if non_canonical_ak:
+        errors.append(
+            _summarise(
+                "non-canonical Amarakosha tags (expect '(अ.को.१.२.३)')",
+                non_canonical_ak,
+            )
+        )
+    return errors
+
+
 def check_and_fix_file(file_path, base_dir, ignore_duplicate_verses=False):
     rel_path = os.path.relpath(file_path, base_dir)
     if rel_path.split(os.sep)[0] in SKIPPED_TEXTS:
@@ -205,7 +261,11 @@ def check_and_fix_file(file_path, base_dir, ignore_duplicate_verses=False):
                     msg += f" ... and {len(duplicates) - 10} more"
                 raise ValueError(msg)
 
-            errors = check_text_entries(data) + check_custom_metadata(data, rel_path)
+            errors = (
+                check_text_entries(data)
+                + check_custom_metadata(data, rel_path)
+                + check_sutra_tags(data)
+            )
             if errors:
                 raise ValueError("; ".join(errors))
 
