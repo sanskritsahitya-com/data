@@ -1,0 +1,100 @@
+{
+"anushtupshloka": [
+{"name": "ganesh", "data": "/audio/chhanda/anushtupshloka_ganesh_1.mp3"}],
+"aparavaktra": [
+{"name": "ganesh", "data": "/audio/chhanda/aparavaktra_ganesh_1.mp3"}],
+"arya": [
+{"name": "ganesh", "data": "/audio/chhanda/arya_ganesh_1.mp3"}],
+"ashwadhati": [
+{"name": "ganesh", "data": "/audio/chhanda/ashwadhati_ganesh_1.mp3"}],
+"aupacchandasika": [
+{"name": "ganesh", "data": "/audio/chhanda/aupacchandasika_ganesh_1.mp3"}],
+"bhujangaprayata": [
+{"name": "ganesh", "data": "/audio/chhanda/bhujangaprayata_ganesh_1.mp3"}],
+"charuchamara": [
+{"name": "ganesh", "data": "/audio/chhanda/charuchamara_ganesh_1.mp3"}],
+"drutavilambita": [
+{"name": "ganesh", "data": "/audio/chhanda/drutavilambita_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/drutavilambita_vishwa_1.mp3"}],
+"harini": [
+{"name": "ganesh", "data": "/audio/chhanda/harini_ganesh_1.mp3"}],
+"indravamsha": [
+{"name": "ganesh", "data": "/audio/chhanda/indravamsha_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/indravamsha_vishwa_1.mp3"}],
+"kokilaka": [
+{"name": "ganesh", "data": "/audio/chhanda/kokilaka_ganesh_1.mp3"}],
+"malini": [
+{"name": "ganesh", "data": "/audio/chhanda/malini_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/malini_vishwa_1.mp3"}],
+"mallikamala": [
+{"name": "ganesh", "data": "/audio/chhanda/mallikamala_ganesh_1.mp3"}],
+"mandakranta": [
+{"name": "ganesh", "data": "/audio/chhanda/mandakranta_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/mandakranta_vishwa_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/mandakranta_vishwa_2.mp3"}],
+"manjubhashini": [
+{"name": "ganesh", "data": "/audio/chhanda/manjubhashini_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/manjubhashini_vishwa_1.mp3"}],
+"panchachamaram": [
+{"name": "ganesh", "data": "/audio/chhanda/panchachamaram_ganesh_1.mp3"}],
+"praharshini": [
+{"name": "ganesh", "data": "/audio/chhanda/praharshini_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/praharshini_vishwa_1.mp3"}],
+"pramitakshara": [
+{"name": "ganesh", "data": "/audio/chhanda/pramitakshara_ganesh_1.mp3"}],
+"prithvi": [
+{"name": "ganesh", "data": "/audio/chhanda/prithvi_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/prithvi_vishwa_1.mp3"}],
+"pushpitagra": [
+{"name": "ganesh", "data": "/audio/chhanda/pushpitagra_ganesh_1.mp3"}],
+"rathoddhata": [
+{"name": "ganesh", "data": "/audio/chhanda/rathoddhata_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/rathoddhata_vishwa_1.mp3"}],
+"shalini": [
+{"name": "ganesh", "data": "/audio/chhanda/shalini_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/shalini_vishwa_1.mp3"}],
+"shardulavikridita": [
+{"name": "ganesh", "data": "/audio/chhanda/shardulavikridita_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/shardulavikridita_vishwa_1.mp3"}],
+"shikharini": [
+{"name": "ganesh", "data": "/audio/chhanda/shikharini_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/shikharini_vishwa_1.mp3"}],
+"shivatandava": [
+{"name": "ganesh", "data": "/audio/chhanda/shivatandava_ganesh_1.mp3"}],
+"sragdhara": [
+{"name": "ganesh", "data": "/audio/chhanda/sragdhara_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/sragdhara_vishwa_1.mp3"}],
+"sragvini": [
+{"name": "ganesh", "data": "/audio/chhanda/sragvini_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/sragvini_vishwa_1.mp3"}],
+"svagata": [
+{"name": "ganesh", "data": "/audio/chhanda/svagata_ganesh_1.mp3"}],
+"totaka": [
+{"name": "ganesh", "data": "/audio/chhanda/totaka_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/totaka_vishwa_1.mp3"}],
+"udgata": [
+{"name": "ganesh", "data": "/audio/chhanda/udgata_ganesh_1.mp3"}],
+"upajati": [
+{"name": "ganesh", "data": "/audio/chhanda/upajati_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/upajati_vishwa_1.mp3"}],
+"vamshastha": [
+{"name": "ganesh", "data": "/audio/chhanda/vamshastha_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/vamshastha_vishwa_1.mp3"}],
+"vasantatilaka": [
+{"name": "ganesh", "data": "/audio/chhanda/vasantatilaka_ganesh_1.mp3"},
+{"name": "vishwa", "data": "/audio/chhanda/vasantatilaka_vishwa_1.mp3"}],
+"viyogini": [
+{"name": "ganesh", "data": "/audio/chhanda/viyogini_ganesh_1.mp3"}],
+"anushtup": [
+{"name": "vishwa", "data": "/audio/chhanda/anushtup_vishwa_1.mp3"}],
+"indravajra": [
+{"name": "vishwa", "data": "/audio/chhanda/indravajra_vishwa_1.mp3"}],
+"malati": [
+{"name": "vishwa", "data": "/audio/chhanda/malati_vishwa_1.mp3"}],
+"mattamayura": [
+{"name": "vishwa", "data": "/audio/chhanda/mattamayura_vishwa_1.mp3"}],
+"naracham": [
+{"name": "vishwa", "data": "/audio/chhanda/naracham_vishwa_1.mp3"}],
+"upendravajra": [
+{"name": "vishwa", "data": "/audio/chhanda/upendravajra_vishwa_1.mp3"}]
+}
