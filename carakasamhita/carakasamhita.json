@@ -10140,5 +10140,6 @@
 {"c": "8.12", "n": "53", "v": "रोगांस्तेषां चिकित्सां च स किमर्थं न बुध्यते ।\nचिकित्सा वह्निवेशस्य सुस्थातुरहितं प्रति ॥", "ch": {"n": "अनुष्टुप्"}},
 {"c": "8.12", "n": "54", "v": "यदिहास्ति तदन्यत्र यन्नेहास्ति न तत्क्वचित् ।\nअग्निवेशकृते तन्त्रे चरकप्रतिसंस्कृते ॥", "ch": {"n": "अनुष्टुप्"}},
 {"c": "8.12", "n": "55", "v": "सिद्धिस्थाने ऽष्टमे प्राप्ते तस्मिन् दृढबलेन तु ।\nसिद्धिस्थानं स्वसिद्ध्यर्थं समासेन समापितम् ॥)", "ch": {"n": "अनुष्टुप्"}}],
-"credits": "SARIT carakasamhita.xml (github.com/sarit/SARIT-corpus), based on Yadavasharman Trivikramatmaja Acharya's edition with Chakrapanidatta's Ayurvedadipika (Punyapattane: Ayurvidya Mudranalaya, 1981)."
+"sources": [
+{"scope": "mula", "name": "SARIT", "url": "https://github.com/sarit/SARIT-corpus/blob/master/carakasamhita.xml", "edition": "Yadavasharman Trivikramatmaja Acharya with Chakrapanidatta's Ayurvedadipika (Punyapattane: Ayurvidya Mudranalaya, 1981)", "license": "CC BY-NC-SA 3.0"}]
 }

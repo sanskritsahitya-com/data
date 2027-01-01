@@ -128,5 +128,7 @@
 {"c": "4", "n": "48", "v": "क्षितिरवियोगाद् दिनकृद् रवीन्दुयोगात् प्रसाधितश्चेन्दुः ।\nशशिताराग्रहयोगात् तथैव ताराग्रहाः सर्वे ॥", "ch": {"n": "आर्या"}},
 {"c": "4", "n": "49", "v": "सदसज्ज्ञानसमुद्रात् समुद्धृतं ब्रह्मणः प्रसादेन ।\nसज्ज्ञानोत्तमरत्नं मया निमग्नं स्वमतिनावा ॥", "ch": {"n": "आर्या"}},
 {"c": "4", "n": "50", "v": "आर्यभटीयं नाम्ना पूर्वं स्वायम्भुवं सदा नित्यम् ।\nसुकृतायुषोः प्रणाशं कुरुते प्रतिकञ्चुकं योऽस्य ॥", "ch": {"n": "आर्या"}}],
-"credits": "Cross-indexed from K. S. Shukla & K. V. Sarma's critical edition, Vol. 1 (New Delhi: Indian National Science Academy, 1976; via Internet Archive, digitized with Gemini OCR) and GRETIL sa_AryabhaTa-AryabhaTIya.xml (K. S. Shukla INSA 1976 edition; data entry: T. Hayashi)."
+"sources": [
+{"scope": "mula", "name": "Internet Archive (Gemini OCR)", "url": "https://archive.org/details/aryabhatiyaofaryabhattaenglishtranslationkripashankarshuklasarmak.v.vol1_954_l", "edition": "K. S. Shukla & K. V. Sarma, Vol. 1 (Indian National Science Academy, New Delhi, 1976)", "notes": "Primary samhita text (121/121 verses)"},
+{"scope": "mula", "name": "GRETIL", "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_AryabhaTa-AryabhaTIya.xml", "edition": "K. S. Shukla (Indian National Science Academy, New Delhi, 1976)", "contributors": "T. Hayashi", "license": "CC BY-NC-SA 4.0", "notes": "Initial onboarding and cross-index"}]
 }

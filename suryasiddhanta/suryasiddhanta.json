@@ -520,5 +520,6 @@
 {"c": "14", "n": "25", "v": "मयो अथ दिव्यं तज्ञानं ज्ञात्वा साक्षाद् विवस्वतः ।\nकृतकृत्यम् इवात्मानं मेने निर्धूतकल्मषम् ॥", "ch": {"n": "अनुष्टुप्"}},
 {"c": "14", "n": "26", "v": "ज्ञात्वा तम् ऋषयश् चाथ सूर्यलब्धवरं मयम् ।\nपरिबब्रुर् उपेत्याथो ज्ञानं पप्रच्छुर् आदरात् ॥", "ch": {"n": "अनुष्टुप्"}},
 {"c": "14", "n": "27", "v": "स तेभ्यः प्रददौ प्रीतो ग्रहाणां चरितं महत् ।\nअत्यद्भुततमं लोके रहस्यं ब्रह्मसम्मितम् ॥", "ch": {"n": "अनुष्टुप्"}}],
-"credits": "GRETIL sa_sUryasiddhAnta.xml (based on Fitz-Edward Hall, Bibliotheca Indica 79, Calcutta, 1854; Kashi Sanskrit Series 144, Chaukhamba, 1987; and Sudhakara Dvivedi's edition; data entry: Michio Yano)."
+"sources": [
+{"scope": "mula", "name": "GRETIL", "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_sUryasiddhAnta.xml", "edition": "Fitz-Edward Hall (Bibliotheca Indica 79, Calcutta, 1854); Kashi Sanskrit Series 144 (Chaukhamba, 1987); Sudhakara Dvivedi", "contributors": "Michio Yano", "license": "CC BY-NC-SA 4.0"}]
 }
